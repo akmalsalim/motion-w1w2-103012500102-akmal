@@ -1,6 +1,8 @@
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'models/portfolio_data.dart';
+
 void main() {
   runApp(const MainApp());
 }
@@ -28,14 +30,12 @@ class MainApp extends StatelessWidget {
                         height: 100,
                         width: 100,
                         fit: BoxFit.cover,
-                        image: NetworkImage(
-                          "https://akmalmursalim.vercel.app/profile.jpg",
-                        ),
+                        image: NetworkImage(myProfile.photoUrl),
                       ),
                     ),
                     SizedBox(height: 10),
                     Text(
-                      "HALO! SAYA AKMAL",
+                      myProfile.name,
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
@@ -44,7 +44,7 @@ class MainApp extends StatelessWidget {
                     ),
                     SizedBox(height: 10),
                     Text(
-                      "Mahasiswa S1 Informatika Telkom University, dan salah satu anggota Motion Lab divisi Mobile Programming!",
+                      myProfile.bio,
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 15, color: Colors.white),
                     ),
@@ -67,8 +67,9 @@ class MainApp extends StatelessWidget {
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: Row(
-                        children: [
-                          Container(
+                        children: List.generate(myProjects.length, (index) {
+                          final project = myProjects[index];
+                          return Container(
                             width: 240,
                             padding: EdgeInsets.all(8),
                             margin: EdgeInsets.only(right: 16),
@@ -82,66 +83,17 @@ class MainApp extends StatelessWidget {
                                   height: 140,
                                   width: double.infinity,
                                   fit: BoxFit.cover,
-                                  image: AssetImage("assets/images/port.png"),
+                                  image: AssetImage(project.imagePath),
                                 ),
                                 SizedBox(height: 8),
                                 Text(
-                                  "Membuat website portfolio pribadi menggunakan ReactJS dan TypeScript",
+                                  project.description,
                                   textAlign: TextAlign.center,
                                 ),
                               ],
                             ),
-                          ),
-                          Container(
-                            width: 240,
-                            padding: EdgeInsets.all(8),
-                            margin: EdgeInsets.only(right: 16),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(color: Colors.grey.shade300),
-                            ),
-                            child: Column(
-                              children: [
-                                Image(
-                                  height: 140,
-                                  width: double.infinity,
-                                  fit: BoxFit.cover,
-                                  image: AssetImage("assets/images/web.png"),
-                                ),
-                                SizedBox(height: 8),
-                                Text(
-                                  "Membuat aplikasi pemesanan sertifikasi halal menggunakan ReactJS dan TypeScript",
-                                  textAlign: TextAlign.center,
-                                ),
-                              ],
-                            ),
-                          ),
-                          Container(
-                            width: 240,
-                            padding: EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(color: Colors.grey.shade300),
-                            ),
-                            child: Column(
-                              children: [
-                                Image(
-                                  height: 140,
-                                  width: double.infinity,
-                                  fit: BoxFit.cover,
-                                  image: AssetImage(
-                                    "assets/images/gamedev.png",
-                                  ),
-                                ),
-                                SizedBox(height: 8),
-                                Text(
-                                  "Membuat game berbasis HTML yang dapat di-run di Web Browser",
-                                  textAlign: TextAlign.center,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
+                          );
+                        }),
                       ),
                     ),
                   ],
@@ -163,50 +115,24 @@ class MainApp extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: 20),
-                    Container(
-                      padding: EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(5),
-                        border: Border.all(color: Colors.grey),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text("S1 Informatika @ Telkom University"),
-                          Text("2025 - Now", style: TextStyle(fontSize: 10)),
-                        ],
-                      ),
-                    ),
-                    SizedBox(height: 10),
-                    Container(
-                      padding: EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(5),
-                        border: Border.all(color: Colors.grey),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text("Backend Developer (Freelance)"),
-                          Text("2025 - 2025", style: TextStyle(fontSize: 10)),
-                        ],
-                      ),
-                    ),
-                    SizedBox(height: 10),
-                    Container(
-                      padding: EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(5),
-                        border: Border.all(color: Colors.grey),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text("Full-Stack Developer (Internship)"),
-                          Text("2024 - 2025", style: TextStyle(fontSize: 10)),
-                        ],
-                      ),
-                    ),
+                    ...List.generate(myExperiences.length, (index) {
+                      final exp = myExperiences[index];
+                      return Container(
+                        padding: EdgeInsets.all(10),
+                        margin: EdgeInsets.only(bottom: 10),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(5),
+                          border: Border.all(color: Colors.grey),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(child: Text(exp.title)),
+                            Text(exp.period, style: TextStyle(fontSize: 10)),
+                          ],
+                        ),
+                      );
+                    }),
                   ],
                 ),
               ),
@@ -222,7 +148,7 @@ class MainApp extends StatelessWidget {
                       foregroundColor: Colors.white,
                     ),
                     child: Text(
-                      "HUBUNGI SAYA",
+                      myProfile.contactButtonLabel,
                       style: TextStyle(fontSize: 15, color: Colors.white),
                     ),
                   ),
