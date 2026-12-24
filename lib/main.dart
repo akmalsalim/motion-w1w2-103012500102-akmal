@@ -1,3 +1,4 @@
+import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -11,160 +12,228 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      theme: ThemeData(textTheme: GoogleFonts.poppinsTextTheme()),
       home: Scaffold(
-        body: Container(
-          margin: EdgeInsets.all(50),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.all(Radius.circular(20)),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black,
-                blurRadius: 6,
-                offset: Offset(0, 3),
+        body: SingleChildScrollView(
+          child: Column(
+            children: [
+              Container(
+                width: double.infinity,
+                decoration: BoxDecoration(color: Colors.lightBlueAccent),
+                padding: EdgeInsets.all(20),
+                child: Column(
+                  children: [
+                    ClipOval(
+                      child: Image(
+                        height: 100,
+                        width: 100,
+                        fit: BoxFit.cover,
+                        image: NetworkImage(
+                          "https://akmalmursalim.vercel.app/profile.jpg",
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 10),
+                    Text(
+                      "HALO! SAYA AKMAL",
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                    SizedBox(height: 10),
+                    Text(
+                      "Mahasiswa S1 Informatika Telkom University, dan salah satu anggota Motion Lab divisi Mobile Programming!",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 15, color: Colors.white),
+                    ),
+                  ],
+                ),
               ),
+              SizedBox(height: 30),
+              Container(
+                padding: EdgeInsets.all(20),
+                child: Column(
+                  children: [
+                    Text(
+                      "PROJECT SAYA",
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    SizedBox(height: 20),
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 190,
+                            padding: EdgeInsets.all(8),
+                            margin: EdgeInsets.only(right: 16),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(color: Colors.grey.shade300),
+                            ),
+                            child: Column(
+                              children: [
+                                Image(
+                                  height: 100,
+                                  width: double.infinity,
+                                  fit: BoxFit.cover,
+                                  image: NetworkImage(
+                                    "https://akmalmursalim.vercel.app/profile.jpg",
+                                  ),
+                                ),
+                                SizedBox(height: 8),
+                                Text(
+                                  "INI PROJECT PERTAMA SAYA",
+                                  textAlign: TextAlign.center,
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            width: 190,
+                            padding: EdgeInsets.all(8),
+                            margin: EdgeInsets.only(right: 16),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(color: Colors.grey.shade300),
+                            ),
+                            child: Column(
+                              children: [
+                                Image(
+                                  height: 100,
+                                  width: double.infinity,
+                                  fit: BoxFit.cover,
+                                  image: NetworkImage(
+                                    "https://akmalmursalim.vercel.app/profile.jpg",
+                                  ),
+                                ),
+                                SizedBox(height: 8),
+                                Text(
+                                  "INI PROJECT KEDUA SAYA",
+                                  textAlign: TextAlign.center,
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            width: 190,
+                            padding: EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(color: Colors.grey.shade300),
+                            ),
+                            child: Column(
+                              children: [
+                                Image(
+                                  height: 100,
+                                  width: double.infinity,
+                                  fit: BoxFit.cover,
+                                  image: NetworkImage(
+                                    "https://akmalmursalim.vercel.app/profile.jpg",
+                                  ),
+                                ),
+                                SizedBox(height: 8),
+                                Text(
+                                  "INI PROJECT KETIGA SAYA",
+                                  textAlign: TextAlign.center,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 30),
+              Container(
+                padding: EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Center(
+                      child: Text(
+                        "PENGALAMAN SAYA",
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 20),
+                    Container(
+                      padding: EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(5),
+                        border: Border.all(color: Colors.grey),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(Icons.arrow_right_alt),
+                          SizedBox(width: 5),
+                          Expanded(child: Text("Membuat Aplikasi Bla bla bla")),
+                        ],
+                      ),
+                    ),
+                    SizedBox(height: 10),
+                    Container(
+                      padding: EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(5),
+                        border: Border.all(color: Colors.grey),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(Icons.arrow_right_alt),
+                          SizedBox(width: 5),
+                          Expanded(child: Text("Membuat Aplikasi Bla bla bla")),
+                        ],
+                      ),
+                    ),
+                    SizedBox(height: 10),
+                    Container(
+                      padding: EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(5),
+                        border: Border.all(color: Colors.grey),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(Icons.arrow_right_alt),
+                          SizedBox(width: 5),
+                          Expanded(child: Text("Membuat Aplikasi Bla bla bla")),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 30),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 20),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () {},
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.lightBlueAccent,
+                      foregroundColor: Colors.white,
+                    ),
+                    child: Text(
+                      "HUBUNGI SAYA",
+                      style: TextStyle(fontSize: 15, color: Colors.white),
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 30),
             ],
-          ),
-          child: Container(
-            margin: EdgeInsets.all(20),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Container(
-                  margin: EdgeInsets.all(20),
-                  child: Row(
-                    children: [
-                      Container(
-                        decoration: BoxDecoration(
-                          color: Colors.lightBlueAccent,
-                        ),
-                        padding: EdgeInsets.all(20),
-                        child: Row(
-                          children: [
-                            Image(
-                              height: 100,
-                              width: 100,
-                              image: NetworkImage(
-                                "https://akmalmursalim.vercel.app/profile.jpg",
-                              ),
-                            ),
-                            Text("HALO! SAYA AKMAL"),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Container(
-                  child: Column(
-                    children: [
-                      Row(children: [Text("PROJECT SAYA")]),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          Container(
-                            child: Column(
-                              children: [
-                                Image(
-                                  height: 100,
-                                  width: 100,
-                                  image: NetworkImage(
-                                    "https://akmalmursalim.vercel.app/profile.jpg",
-                                  ),
-                                ),
-                                Text("INI PROJECT PERTAMA SAYA"),
-                              ],
-                            ),
-                          ),
-                          Container(
-                            child: Column(
-                              children: [
-                                Image(
-                                  height: 100,
-                                  width: 100,
-                                  image: NetworkImage(
-                                    "https://akmalmursalim.vercel.app/profile.jpg",
-                                  ),
-                                ),
-                                Text("INI PROJECT KEDUA SAYA"),
-                              ],
-                            ),
-                          ),
-                          Container(
-                            child: Column(
-                              children: [
-                                Image(
-                                  height: 100,
-                                  width: 100,
-                                  image: NetworkImage(
-                                    "https://akmalmursalim.vercel.app/profile.jpg",
-                                  ),
-                                ),
-                                Text("INI PROJECT KETIGA SAYA"),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                Container(
-                  child: Column(
-                    children: [
-                      Row(children: [Text("PENGALAMAN")]),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          Container(
-                            child: Column(
-                              children: [
-                                Image(
-                                  height: 100,
-                                  width: 100,
-                                  image: NetworkImage(
-                                    "https://akmalmursalim.vercel.app/profile.jpg",
-                                  ),
-                                ),
-                                Text("INI PROJECT PERTAMA SAYA"),
-                              ],
-                            ),
-                          ),
-                          Container(
-                            child: Column(
-                              children: [
-                                Image(
-                                  height: 100,
-                                  width: 100,
-                                  image: NetworkImage(
-                                    "https://akmalmursalim.vercel.app/profile.jpg",
-                                  ),
-                                ),
-                                Text("INI PROJECT KEDUA SAYA"),
-                              ],
-                            ),
-                          ),
-                          Container(
-                            child: Column(
-                              children: [
-                                Image(
-                                  height: 100,
-                                  width: 100,
-                                  image: NetworkImage(
-                                    "https://akmalmursalim.vercel.app/profile.jpg",
-                                  ),
-                                ),
-                                Text("INI PROJECT KETIGA SAYA"),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
           ),
         ),
       ),
