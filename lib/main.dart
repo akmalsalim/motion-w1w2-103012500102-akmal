@@ -44,9 +44,59 @@ class MainApp extends StatelessWidget {
                     ),
                     SizedBox(height: 10),
                     Text(
-                      myProfile.bio,
+                      myProfile.bio ?? "Belum ada bio",
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 15, color: Colors.white),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 20),
+              Container(
+                margin: EdgeInsets.symmetric(horizontal: 20),
+                padding: EdgeInsets.symmetric(vertical: 16),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: Colors.grey.shade300),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    Column(
+                      children: [
+                        Text(
+                          myProjects.length.toString(),
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text("Project"),
+                      ],
+                    ),
+                    Column(
+                      children: [
+                        Text(
+                          myExperiences.length.toString(),
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text("Pengalaman"),
+                      ],
+                    ),
+                    Column(
+                      children: [
+                        Text(
+                          getTotalHighlights().toString(),
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text("Total"),
+                      ],
                     ),
                   ],
                 ),
@@ -117,6 +167,8 @@ class MainApp extends StatelessWidget {
                     SizedBox(height: 20),
                     ...List.generate(myExperiences.length, (index) {
                       final exp = myExperiences[index];
+                      final status = getExperienceStatus(exp.period);
+                      final isActive = status == "Aktif";
                       return Container(
                         padding: EdgeInsets.all(10),
                         margin: EdgeInsets.only(bottom: 10),
@@ -128,7 +180,20 @@ class MainApp extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Expanded(child: Text(exp.title)),
-                            Text(exp.period, style: TextStyle(fontSize: 10)),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Text(exp.period, style: TextStyle(fontSize: 10)),
+                                Text(
+                                  status,
+                                  style: TextStyle(
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.bold,
+                                    color: isActive ? Colors.green : Colors.grey,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ],
                         ),
                       );

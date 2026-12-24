@@ -1,12 +1,12 @@
 class Profile {
   final String name;
-  final String bio;
+  final String? bio;
   final String photoUrl;
   final String contactButtonLabel;
 
   const Profile({
     required this.name,
-    required this.bio,
+    this.bio,
     required this.photoUrl,
     required this.contactButtonLabel,
   });
@@ -54,3 +54,13 @@ const List<Experience> myExperiences = [
   Experience(title: "Backend Developer (Freelance)", period: "2025 - 2025"),
   Experience(title: "Full-Stack Developer (Internship)", period: "2024 - 2025"),
 ];
+
+String getExperienceStatus(String period) {
+  if (period.contains("Now")) {
+    return "Aktif";
+  } else {
+    return "Selesai";
+  }
+}
+
+int getTotalHighlights() => myProjects.length + myExperiences.length;
