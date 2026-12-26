@@ -28,7 +28,7 @@ class MainApp extends StatelessWidget {
                     children: [
                       ClipOval(
                         child: Image(
-                          height: 100,
+                          height: 50,
                           width: 100,
                           fit: BoxFit.cover,
                           image: NetworkImage(myProfile.photoUrl),
